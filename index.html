@@ -36,6 +36,8 @@
     box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease}
   .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.45)}
   .btn svg{width:20px;height:24px;flex:none}
+  .btn.alt{background:transparent;color:var(--cream);border:1px solid rgba(233,217,184,.38);box-shadow:none;font-weight:500;font-size:16px}
+  .btn.alt:hover{border-color:var(--gold);transform:translateY(-1px)}
   .note{margin:16px 0 0;font-size:14px;color:var(--muted);letter-spacing:.02em}
 
   .rule{height:1px;background:var(--line);margin:0}
@@ -87,6 +89,9 @@
       </a>
     </p>
     <p class="note">Free · iPhone &amp; iPad · first 25 boards free · no ads · no timer · plays offline</p>
+    <p class="cta" style="margin-top:18px">
+      <a class="btn alt" id="openApp" href="arrowpath://level/55">Already have it? Jump to board 55</a>
+    </p>
   </section>
 
   <div class="wrap">
@@ -116,6 +121,26 @@
     </span>
   </div>
 </footer>
+
+<script>
+(function(){
+  var b=document.getElementById('openApp');
+  if(!b) return;
+  b.addEventListener('click', function(e){
+    if(document.hidden) return;
+    e.preventDefault();
+    var t0=Date.now(), fell=false;
+    var onVis=function(){ if(document.hidden){ fell=true; document.removeEventListener('visibilitychange',onVis); } };
+    document.addEventListener('visibilitychange', onVis);
+    try{ window.location.href='arrowpath://level/55'; }catch(err){}
+    setTimeout(function(){
+      if(!fell && !document.hidden && Date.now()-t0<2000){
+        window.location.href='https://apps.apple.com/us/app/arrow-path-christmas-puzzle/id6847475015';
+      }
+    }, 1400);
+  });
+})();
+</script>
 
 </body>
 </html>
